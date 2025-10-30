@@ -2,12 +2,14 @@ use egui::{CentralPanel, TextEdit};
 
 struct QuoinUI {
     search_pattern: String,
+    options: Vec<String>,
 }
 
 impl QuoinUI {
-    fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+    fn new(_cc: &eframe::CreationContext<'_>, options: Vec<String>) -> Self {
         Self {
             search_pattern: "".to_string(),
+            options: options,
         }
     }
 }
@@ -25,7 +27,7 @@ impl eframe::App for QuoinUI {
     }
 }
 
-pub fn show_ui() {
+pub fn show_ui(options: Vec<String>) {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([300.0, 100.0])
@@ -39,6 +41,6 @@ pub fn show_ui() {
     let _ = eframe::run_native(
         "Quoin",
         native_options,
-        Box::new(|cc| Ok(Box::new(QuoinUI::new(cc)))),
+        Box::new(|cc| Ok(Box::new(QuoinUI::new(cc, options)))),
     );
 }
