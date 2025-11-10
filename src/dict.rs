@@ -6,14 +6,6 @@ pub struct Dict {
     pub keymap: HashMap<String, String>,
 }
 
-impl Default for Dict {
-    fn default() -> Self {
-        Self {
-            keymap: HashMap::new(),
-        }
-    }
-}
-
 impl Dict {
     pub fn from_file(path: PathBuf) -> Result<Self> {
         let file = read_to_string(path).context("Failed to open file")?;

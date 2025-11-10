@@ -16,8 +16,8 @@ impl QuoinUI {
     ) -> Self {
         Self {
             search_pattern: "".to_string(),
-            options: options,
-            sender: sender,
+            options,
+            sender,
             return_value: "".to_string(),
         }
     }
@@ -53,7 +53,7 @@ impl eframe::App for QuoinUI {
                 None => "".to_string(),
             };
 
-            if self.search_pattern.len() > 0 {
+            if !self.search_pattern.is_empty() {
                 filtered_options.for_each(|u| {
                     ui.heading(u);
                 });

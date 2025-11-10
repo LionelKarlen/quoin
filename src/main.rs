@@ -20,7 +20,7 @@ fn main() {
             Some(v) => {
                 println!("{k}->{v}");
                 kb.text(v)
-                    .context("failed to parse dictionary value")
+                    .context("Failed to parse dictionary value")
                     .unwrap();
             }
             None => {
