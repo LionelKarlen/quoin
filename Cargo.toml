@@ -8,3 +8,4 @@ anyhow = "1.0.100"
 crossbeam-channel = "0.5.15"
 eframe = "0.33.0"
 egui = "0.33.0"
+enigo = { version = "0.6.1", features = ["wayland"] }
