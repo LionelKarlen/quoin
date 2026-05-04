@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs::read_to_string, path::PathBuf};
+use std::collections::HashMap;
 
 use anyhow::{Context, Result};
 
@@ -7,11 +7,10 @@ pub struct Dict {
 }
 
 impl Dict {
-    pub fn from_file(path: PathBuf) -> Result<Self> {
-        let file = read_to_string(path).context("Failed to open file")?;
-        let pairs = file
+    pub fn new(text: String) -> Result<Self> {
+        let pairs = text
             .lines()
-            .map(|u| u.split_once(",").context("Invalid dictionary").unwrap())
+            .map(|u| u.split_once(";").context("Invalid dictionary").unwrap())
             .map(|(f, t)| (f.to_string(), t.to_string()));
 
         Ok(Self {

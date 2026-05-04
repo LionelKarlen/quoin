@@ -1,34 +1,13 @@
-use std::fs::File;
+use crate::config::ConfigPath;
+use anyhow::Result;
 
-use crate::dict::Dict;
-use anyhow::Context;
-
+mod config;
 mod dict;
 
-fn main() {
-    let base_path = xdg::BaseDirectories::with_prefix("quoin");
+fn main() -> Result<()> {
+    let config = ConfigPath::new(config::PathKind::Default)?;
 
-    let config_path = match base_path.get_config_file("dict.txt") {
-        Some(p) => p,
-        None => base_path
-            .place_config_file("dict.txt")
-            .context("Failed to create config directory")
-            .unwrap(),
-    };
-
-    let path = match config_path.try_exists() {
-        Ok(true) => config_path,
-        Ok(false) | Err(_) => {
-            let _ = File::create(&config_path)
-                .context("Failed to write dictionary file")
-                .unwrap();
-            config_path
-        }
-    };
-
-    let dict = Dict::from_file(path)
-        .context("Failed to read dictionary")
-        .unwrap();
+    let dict = config.parse()?;
 
     let mut key = String::new();
     let _ = (std::io::stdin().read_line(&mut key)).unwrap();
@@ -39,7 +18,8 @@ fn main() {
             println!("{value}");
         }
         None => {
-            println!("")
+            println!()
         }
-    }
+    };
+    Ok(())
 }
