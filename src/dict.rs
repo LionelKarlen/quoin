@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use anyhow::{Context, Result};
 
 pub struct Dict {
-    pub keymap: HashMap<String, String>,
+    keymap: HashMap<String, String>,
 }
 
 impl Dict {
@@ -16,5 +16,12 @@ impl Dict {
         Ok(Self {
             keymap: HashMap::from_iter(pairs),
         })
+    }
+
+    pub fn lookup(&self, key: String) -> String {
+        match self.keymap.get(&key) {
+            Some(value) => value.to_string(),
+            None => key,
+        }
     }
 }
