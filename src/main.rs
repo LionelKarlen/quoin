@@ -1,20 +1,33 @@
-use crate::config::ConfigPath;
+use crate::{
+    cli::{Cli, ModeCommand},
+    config::ConfigPath,
+};
 use anyhow::Result;
+use clap::Parser;
 
+mod cli;
 mod config;
 mod dict;
 
 fn main() -> Result<()> {
-    let config = ConfigPath::new(config::PathKind::Default)?;
+    let args = Cli::parse();
 
-    let dict = config.parse()?;
+    let path = args.get_path();
+    let config = ConfigPath::new(path)?;
 
-    let mut key = String::new();
-    let _ = (std::io::stdin().read_line(&mut key)).unwrap();
-    let key = key.trim().to_string();
+    if args.mode == ModeCommand::Init {
+        println!("Init complete");
+    }
 
-    let value = dict.lookup(key);
-    println!("{value}");
+    if args.mode == ModeCommand::Stdio {
+        let dict = config.parse()?;
 
+        let mut key = String::new();
+        let _ = (std::io::stdin().read_line(&mut key)).unwrap();
+        let key = key.trim().to_string();
+
+        let value = dict.lookup(key);
+        println!("{value}");
+    }
     Ok(())
 }
